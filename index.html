@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company.ly — Premium Domain For Sale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --cloud:#f2f9ff;
+    --cloud-2:#e6f4ff;
+    --sky:#1c9ce8;
+    --sky-deep:#0f7fc4;
+    --sky-soft:#7fcdf7;
+    --ink:#0f2a3d;
+    --ink-dim:#5b7a8c;
+    --ink-mute:#93aebb;
+    --line:rgba(28,156,232,0.16);
+    --line-strong:rgba(28,156,232,0.32);
+    --danger:#e0505c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Outfit', sans-serif;
+    overflow-x:hidden;
+  }
+  body.lang-ar{ font-family:'Cairo', sans-serif; }
+
+  .sky-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(600px 340px at 85% -6%, var(--cloud-2) 0%, transparent 70%),
+      radial-gradient(700px 400px at 10% 8%, var(--cloud) 0%, transparent 65%);
+  }
+  .wrap{ position:relative; z-index:2; max-width:1160px; margin:0 auto; padding:0 28px; }
+
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 0;
+  }
+  .brand{
+    font-size:21px; font-weight:700; letter-spacing:-0.3px;
+    color:var(--ink); display:flex; align-items:center; gap:9px;
+  }
+  .brand .mark{
+    width:30px; height:30px; border-radius:9px;
+    background:linear-gradient(135deg, var(--sky), var(--sky-deep));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:14px; font-weight:800;
+  }
+  .brand .ext{ color:var(--sky); }
+
+  .lang-toggle{
+    display:flex; align-items:center; border:1px solid var(--line-strong);
+    border-radius:100px; overflow:hidden; font-size:13px; font-weight:600;
+    cursor:pointer; user-select:none; background:#fff;
+  }
+  .lang-toggle span{ padding:9px 18px; color:var(--ink-dim); transition:all .2s; letter-spacing:0.3px; }
+  .lang-toggle span.active{ background:var(--sky); color:#fff; }
+
+  /* HERO */
+  .hero{ padding:70px 0 60px; text-align:center; }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px;
+    color:var(--sky-deep); border:1px solid var(--line-strong); background:var(--cloud);
+    padding:8px 18px; border-radius:100px; margin-bottom:34px; font-weight:600; letter-spacing:0.4px;
+  }
+  .badge::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--sky); }
+  .hero h1{
+    font-size:clamp(42px, 8vw, 88px); font-weight:800; line-height:1;
+    letter-spacing:-2px; color:var(--ink); margin-bottom:22px;
+  }
+  .hero h1 .ext{ color:var(--sky); }
+  .hero p.tagline{
+    font-size:clamp(16px, 2.1vw, 20px); color:var(--ink-dim);
+    max-width:600px; margin:0 auto 42px; line-height:1.75; font-weight:400;
+  }
+  .cta-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    font-family:inherit; font-size:15px; font-weight:600; padding:16px 32px;
+    border-radius:12px; border:1px solid transparent; cursor:pointer;
+    display:inline-flex; align-items:center; gap:10px; text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .btn-primary{ background:var(--sky); color:#fff; box-shadow:0 10px 24px rgba(28,156,232,0.24); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 30px rgba(28,156,232,0.32); }
+  .btn-ghost{ background:#fff; color:var(--ink); border-color:var(--line-strong); }
+  .btn-ghost:hover{ border-color:var(--sky); transform:translateY(-2px); }
+
+  /* STATS */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    margin:20px 0 100px;
+  }
+  .stat{ background:#fff; padding:30px 18px; text-align:center; }
+  .stat .num{ font-size:28px; font-weight:800; color:var(--sky); margin-bottom:6px; letter-spacing:-0.5px; }
+  .stat .lbl{ font-size:13px; color:var(--ink-dim); }
+
+  /* WHY */
+  .section-head{ text-align:center; margin-bottom:56px; }
+  .section-head .eyebrow{
+    color:var(--sky-deep); font-size:12.5px; letter-spacing:2.5px;
+    font-weight:700; text-transform:uppercase; margin-bottom:14px; display:block;
+  }
+  .section-head h2{ font-size:clamp(28px,4vw,42px); font-weight:800; letter-spacing:-1px; }
+
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:110px; }
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px 26px;
+    transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{ border-color:var(--line-strong); transform:translateY(-5px); box-shadow:0 20px 40px rgba(28,156,232,0.1); }
+  .card .icon{
+    width:50px; height:50px; border-radius:13px; background:var(--cloud);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+    font-size:22px; color:var(--sky);
+  }
+  .card h3{ font-size:18px; font-weight:700; margin-bottom:12px; }
+  .card p{ font-size:14px; color:var(--ink-dim); line-height:1.85; }
+
+  /* CONTACT */
+  .contact{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;
+    padding:60px 0 120px; border-top:1px solid var(--line);
+  }
+  .contact-left .eyebrow{
+    color:var(--sky-deep); font-size:12.5px; letter-spacing:2.5px;
+    font-weight:700; text-transform:uppercase; margin-bottom:14px; display:block;
+  }
+  .contact-left h2{ font-size:clamp(26px,3.4vw,38px); font-weight:800; margin-bottom:18px; line-height:1.2; letter-spacing:-1px; }
+  .contact-left p{ color:var(--ink-dim); font-size:15px; line-height:1.9; margin-bottom:28px; }
+
+  .whatsapp-card{
+    display:flex; align-items:center; gap:16px; background:var(--cloud);
+    border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:14px;
+    text-decoration:none; transition:all .2s ease;
+  }
+  .whatsapp-card:hover{ border-color:var(--sky); transform:translateX(4px); }
+  body.lang-ar .whatsapp-card:hover{ transform:translateX(-4px); }
+  .wa-icon{
+    width:46px; height:46px; border-radius:12px; background:var(--sky);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    box-shadow:0 8px 18px rgba(28,156,232,0.25);
+  }
+  .wa-icon svg{ width:23px; height:23px; }
+  .whatsapp-card .wa-text .t1{ font-weight:700; color:var(--ink); font-size:14.5px; }
+  .whatsapp-card .wa-text .t2{ font-size:12.5px; color:var(--ink-dim); direction:ltr; display:inline-block; }
+
+  form{
+    background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px;
+    box-shadow:0 20px 50px rgba(28,156,232,0.08);
+  }
+  form h3{ font-size:18px; font-weight:700; margin-bottom:22px; }
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:13px; color:var(--ink-dim); margin-bottom:8px; font-weight:600; }
+  .field input, .field textarea{
+    width:100%; background:var(--cloud); border:1px solid var(--line); border-radius:10px;
+    padding:13px 15px; color:var(--ink); font-family:inherit; font-size:14.5px; outline:none;
+    transition:border-color .2s ease;
+  }
+  .field textarea{ resize:vertical; min-height:88px; }
+  .field input:focus, .field textarea:focus{ border-color:var(--sky); }
+  .field input::placeholder, .field textarea::placeholder{ color:var(--ink-mute); }
+  .field .err{ color:var(--danger); font-size:12px; margin-top:6px; display:none; }
+  form button{ width:100%; margin-top:4px; justify-content:center; }
+  .form-note{ font-size:11.5px; color:var(--ink-mute); text-align:center; margin-top:14px; }
+
+  footer{ border-top:1px solid var(--line); padding:30px 0; text-align:center; font-size:13px; color:var(--ink-mute); }
+
+  .float-wa{
+    position:fixed; bottom:26px; inset-inline-end:26px; z-index:50;
+    width:58px; height:58px; border-radius:50%; background:var(--sky);
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+    box-shadow:0 10px 26px rgba(28,156,232,0.35);
+    transition:transform .2s ease;
+  }
+  .float-wa:hover{ transform:translateY(-3px); }
+  .float-wa svg{ width:27px; height:27px; }
+
+  @media(max-width:860px){
+    .grid3{ grid-template-columns:1fr; }
+    .contact{ grid-template-columns:1fr; gap:36px; }
+    .stats{ grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body class="lang-en" dir="ltr">
+
+<div class="sky-bg"></div>
+
+<div class="wrap">
+  <nav>
+    <div class="brand"><span class="mark">C</span>Company<span class="ext">.ly</span></div>
+    <div class="lang-toggle" id="langToggle">
+      <span id="opt-en" class="active">EN</span>
+      <span id="opt-ar">عربي</span>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="badge" data-i18n="badge">Premium domain — available now</div>
+    <h1><span data-i18n="h1a">Company</span><span class="ext">.ly</span></h1>
+    <p class="tagline" data-i18n="tagline">A clean, corporate-grade domain built for a serious brand. Short, credible, and instantly understood — the name your business deserves.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#" id="waHero" target="_blank" data-i18n="ctaBuy">Message on WhatsApp</a>
+      <a class="btn btn-ghost" href="#contact" data-i18n="ctaForm">Request a quote</a>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="num">7</div><div class="lbl" data-i18n="s1">Characters total</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl" data-i18n="s2">Never listed before</div></div>
+    <div class="stat"><div class="num">.LY</div><div class="lbl" data-i18n="s3">Distinctive extension</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl" data-i18n="s4">Owner only — you</div></div>
+  </section>
+
+  <section id="why">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="whyEyebrow">Why this domain</span>
+      <h2 data-i18n="whyTitle">Built for business</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon">✓</div>
+        <h3 data-i18n="c1t">Instant credibility</h3>
+        <p data-i18n="c1p">The word "Company" signals legitimacy the moment it's read — a natural fit for a corporate site, a holding brand, or a professional service.</p>
+      </div>
+      <div class="card">
+        <div class="icon">◆</div>
+        <h3 data-i18n="c2t">Clear and memorable</h3>
+        <p data-i18n="c2p">No hyphens, no numbers, no ambiguity. A domain that's easy to say over the phone and easy to type from memory.</p>
+      </div>
+      <div class="card">
+        <div class="icon">▲</div>
+        <h3 data-i18n="c3t">A rare digital asset</h3>
+        <p data-i18n="c3p">Generic, one-word domains rarely come up for sale. Owning Company.ly means owning a name that won't be offered again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-left">
+      <span class="eyebrow" data-i18n="contactEyebrow">Next step</span>
+      <h2 data-i18n="contactTitle">Ready to own Company.ly?</h2>
+      <p data-i18n="contactP">Reach out directly on WhatsApp for an instant reply, or send a custom inquiry using the form and we'll get back to you shortly.</p>
+      <a class="whatsapp-card" href="#" id="waCard" target="_blank">
+        <div class="wa-icon">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.83 14.06c-.24.68-1.4 1.3-1.93 1.38-.49.08-1.11.11-1.79-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.71-4.11-4.85-4.3-.14-.19-1.16-1.54-1.16-2.94s.73-2.09.99-2.37c.26-.28.56-.35.75-.35.19 0 .38 0 .54.01.17.01.41-.07.64.49.24.58.81 2 .88 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.34 1.44.3.15.48.13.65-.08.18-.21.75-.87.95-1.17.19-.3.39-.24.65-.15.27.1 1.68.79 1.97.94.29.15.48.22.55.34.08.13.08.71-.16 1.39z"/></svg>
+        </div>
+        <div class="wa-text">
+          <div class="t1" data-i18n="waTitle">Message us now on WhatsApp</div>
+          <div class="t2">+218 918 883 918</div>
+        </div>
+      </a>
+    </div>
+
+    <form id="leadForm">
+      <h3 data-i18n="formTitle">Send a custom inquiry</h3>
+      <div class="field">
+        <label data-i18n="labelName">Full name</label>
+        <input type="text" id="fullName" data-i18n-ph="phName" placeholder="e.g. John Smith">
+        <div class="err" id="errName" data-i18n="errName">Please enter your name</div>
+      </div>
+      <div class="field">
+        <label data-i18n="labelPhone">Phone number</label>
+        <input type="tel" id="phone" data-i18n-ph="phPhone" placeholder="+218912345678">
+        <div class="err" id="errPhone" data-i18n="errPhone">Please enter a valid phone number</div>
+      </div>
+      <div class="field">
+        <label data-i18n="labelMsg">Your inquiry</label>
+        <textarea id="msg" data-i18n-ph="phMsg" placeholder="Tell us about your offer or question..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" data-i18n="formSubmit">Send via WhatsApp</button>
+      <p class="form-note" data-i18n="formNote">WhatsApp will open with your message ready to send</p>
+    </form>
+  </section>
+</div>
+
+<footer><div class="wrap" data-i18n="footer">© 2026 Company.ly</div></footer>
+
+<a class="float-wa" href="#" id="waFloat" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.83 14.06c-.24.68-1.4 1.3-1.93 1.38-.49.08-1.11.11-1.79-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.71-4.11-4.85-4.3-.14-.19-1.16-1.54-1.16-2.94s.73-2.09.99-2.37c.26-.28.56-.35.75-.35.19 0 .38 0 .54.01.17.01.41-.07.64.49.24.58.81 2 .88 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.34 1.44.3.15.48.13.65-.08.18-.21.75-.87.95-1.17.19-.3.39-.24.65-.15.27.1 1.68.79 1.97.94.29.15.48.22.55.34.08.13.08.71-.16 1.39z"/></svg>
+</a>
+
+<script>
+const translations = {
+  en: {
+    badge: "Premium domain — available now",
+    h1a: "Company",
+    tagline: "A clean, corporate-grade domain built for a serious brand. Short, credible, and instantly understood — the name your business deserves.",
+    ctaBuy: "Message on WhatsApp", ctaForm: "Request a quote",
+    s1: "Characters total", s2: "Never listed before", s3: "Distinctive extension", s4: "Owner only — you",
+    whyEyebrow: "Why this domain", whyTitle: "Built for business",
+    c1t: "Instant credibility", c1p: "The word \"Company\" signals legitimacy the moment it's read — a natural fit for a corporate site, a holding brand, or a professional service.",
+    c2t: "Clear and memorable", c2p: "No hyphens, no numbers, no ambiguity. A domain that's easy to say over the phone and easy to type from memory.",
+    c3t: "A rare digital asset", c3p: "Generic, one-word domains rarely come up for sale. Owning Company.ly means owning a name that won't be offered again.",
+    contactEyebrow: "Next step", contactTitle: "Ready to own Company.ly?",
+    contactP: "Reach out directly on WhatsApp for an instant reply, or send a custom inquiry using the form and we'll get back to you shortly.",
+    waTitle: "Message us now on WhatsApp",
+    formTitle: "Send a custom inquiry",
+    labelName: "Full name", phName: "e.g. John Smith", errName: "Please enter your name",
+    labelPhone: "Phone number", phPhone: "+218912345678", errPhone: "Please enter a valid phone number",
+    labelMsg: "Your inquiry", phMsg: "Tell us about your offer or question...",
+    formSubmit: "Send via WhatsApp", formNote: "WhatsApp will open with your message ready to send",
+    footer: "© 2026 Company.ly",
+    waDefault: "Hello, I'm interested in the domain Company.ly"
+  },
+  ar: {
+    badge: "نطاق مميز — متاح الآن",
+    h1a: "Company",
+    tagline: "نطاق نظيف بمستوى احترافي مناسب لعلامة تجارية جادة. اسم قصير وموثوق ومفهوم فوراً — الاسم الذي يستحقه عملك.",
+    ctaBuy: "تواصل عبر واتساب", ctaForm: "اطلب عرض سعر",
+    s1: "أحرف فقط", s2: "غير مطروح للبيع سابقاً", s3: "امتداد مميز", s4: "مالك واحد فقط — أنت",
+    whyEyebrow: "لماذا هذا النطاق", whyTitle: "مصمم للأعمال",
+    c1t: "مصداقية فورية", c1p: "كلمة \"Company\" توحي بالجدية والاحترافية من أول قراءة — مناسبة لموقع شركة، علامة قابضة، أو خدمة احترافية.",
+    c2t: "واضح وسهل التذكر", c2p: "بدون شرطات أو أرقام أو لبس. نطاق يسهل نطقه عبر الهاتف وكتابته من الذاكرة.",
+    c3t: "أصل رقمي نادر", c3p: "النطاقات العامة المكوّنة من كلمة واحدة نادراً ما تُطرح للبيع. امتلاك Company.ly يعني امتلاك اسم لن يُعرض مرة أخرى.",
+    contactEyebrow: "الخطوة التالية", contactTitle: "جاهز لامتلاك Company.ly؟",
+    contactP: "تواصل معنا مباشرة عبر واتساب لرد فوري، أو أرسل استفسارك عبر النموذج وسنعاود التواصل معك قريباً.",
+    waTitle: "راسلنا الآن على واتساب",
+    formTitle: "أرسل استفساراً مخصصاً",
+    labelName: "الاسم الكامل", phName: "مثال: أحمد الصادق", errName: "الرجاء إدخال الاسم",
+    labelPhone: "رقم الهاتف", phPhone: "+218912345678", errPhone: "الرجاء إدخال رقم هاتف صحيح",
+    labelMsg: "استفسارك", phMsg: "أخبرنا عن عرضك أو سؤالك...",
+    formSubmit: "إرسال عبر واتساب", formNote: "سيتم فتح واتساب برسالتك جاهزة للإرسال",
+    footer: "© 2026 Company.ly",
+    waDefault: "مرحباً، أنا مهتم بنطاق Company.ly"
+  }
+};
+
+let currentLang = 'en';
+const waNumber = '218918883918';
+
+function buildWaLink(text){
+  return `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+}
+
+function applyLang(lang){
+  currentLang = lang;
+  const t = translations[lang];
+  document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', lang);
+  document.body.classList.toggle('lang-ar', lang === 'ar');
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(t[key] !== undefined) el.textContent = t[key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-ph');
+    if(t[key] !== undefined) el.setAttribute('placeholder', t[key]);
+  });
+
+  document.getElementById('opt-en').classList.toggle('active', lang==='en');
+  document.getElementById('opt-ar').classList.toggle('active', lang==='ar');
+
+  const defaultLink = buildWaLink(t.waDefault);
+  document.getElementById('waHero').setAttribute('href', defaultLink);
+  document.getElementById('waCard').setAttribute('href', defaultLink);
+  document.getElementById('waFloat').setAttribute('href', defaultLink);
+}
+
+document.getElementById('opt-en').addEventListener('click', ()=>applyLang('en'));
+document.getElementById('opt-ar').addEventListener('click', ()=>applyLang('ar'));
+
+document.getElementById('leadForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const t = translations[currentLang];
+  const nameInput = document.getElementById('fullName');
+  const phoneInput = document.getElementById('phone');
+  const msgInput = document.getElementById('msg');
+  const errName = document.getElementById('errName');
+  const errPhone = document.getElementById('errPhone');
+
+  let valid = true;
+  const name = nameInput.value.trim();
+  const phone = phoneInput.value.trim();
+  const msg = msgInput.value.trim();
+  const phoneDigits = phone.replace(/[^0-9]/g,'');
+
+  if(name.length < 2){ errName.style.display = 'block'; valid = false; } else { errName.style.display = 'none'; }
+  if(phoneDigits.length < 7){ errPhone.style.display = 'block'; valid = false; } else { errPhone.style.display = 'none'; }
+  if(!valid) return;
+
+  const messageBody = currentLang === 'ar'
+    ? `مرحباً، أنا ${name}\nمهتم بنطاق Company.ly\nرقم هاتفي: ${phone}${msg ? '\nالاستفسار: ' + msg : ''}`
+    : `Hello, my name is ${name}\nI'm interested in Company.ly\nMy phone: ${phone}${msg ? '\nInquiry: ' + msg : ''}`;
+
+  window.open(buildWaLink(messageBody), '_blank');
+});
+
+applyLang('en');
+</script>
+
+</body>
+</html>
